@@ -172,7 +172,8 @@ pip install -U --no-deps finmarketpy findatapy chartpy
 
 # finmarketpy examples
 
-In finmarketpy/examples you will find several examples, including some simple trading models
+In finmarketpy_examples you will find several examples, including some simple trading models and an optional Adanos
+Market Sentiment API event study example which can run with sample data when no API key is set.
 
 # Release Notes
 

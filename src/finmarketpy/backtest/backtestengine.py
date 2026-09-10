@@ -945,10 +945,13 @@ import abc
 import datetime
 import copy
 
-from chartpy import Chart, Style, ChartConstants
-
 from finmarketpy.economics import TechParams
 from findatapy.timeseries import Calculations, RetStats, Filter
+
+try:
+    from chartpy import Chart, Style, ChartConstants
+except ImportError:  # chartpy is an optional plotting dependency
+    Chart = Style = ChartConstants = None
 
 
 class TradingModel(object):
@@ -962,12 +965,12 @@ class TradingModel(object):
     SHOW_CHARTS = True
     SHOW_TITLES = True
 
-    DEFAULT_PLOT_ENGINE = ChartConstants().chartfactory_default_engine
-    SCALE_FACTOR = ChartConstants().chartfactory_scale_factor
-    WIDTH = ChartConstants().chartfactory_width
-    HEIGHT = ChartConstants().chartfactory_height
-    CHART_SOURCE = ChartConstants().chartfactory_source
-    CHART_STYLE = Style()
+    DEFAULT_PLOT_ENGINE = ChartConstants().chartfactory_default_engine if ChartConstants is not None else None
+    SCALE_FACTOR = ChartConstants().chartfactory_scale_factor if ChartConstants is not None else None
+    WIDTH = ChartConstants().chartfactory_width if ChartConstants is not None else None
+    HEIGHT = ChartConstants().chartfactory_height if ChartConstants is not None else None
+    CHART_SOURCE = ChartConstants().chartfactory_source if ChartConstants is not None else None
+    CHART_STYLE = Style() if Style is not None else None
     AUTO_SCALE = True
     PLOTLY_PLOT_MODE = "offline_html_exc_embed_js"
 

@@ -26,13 +26,17 @@ import datetime
 import pandas
 import copy
 
-from chartpy import Chart, Style, ChartConstants
 from findatapy.timeseries import Calculations, Timezone
 from findatapy.util.loggermanager import LoggerManager
 from finmarketpy.backtest import Backtest
 
 from finmarketpy.util.marketconstants import MarketConstants
 from findatapy.util.swimpool import SwimPool
+
+try:
+    from chartpy import Chart, Style, ChartConstants
+except ImportError:  # chartpy is an optional plotting dependency
+    Chart = Style = ChartConstants = None
 
 market_constants = MarketConstants()
 
@@ -43,7 +47,9 @@ class TradeAnalysis(object):
 
     """
 
-    def __init__(self, engine=ChartConstants().chartfactory_default_engine):
+    def __init__(self, engine=None):
+        if engine is None and ChartConstants is not None:
+            engine = ChartConstants().chartfactory_default_engine
         # self.logger = LoggerManager().getLogger(__name__)
         self.DUMP_PATH = 'output_data/' + datetime.date.today().strftime(
             "%Y%m%d") + ' '

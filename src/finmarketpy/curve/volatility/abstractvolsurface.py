@@ -19,9 +19,12 @@ import abc
 
 import numpy as np
 
-ABC = abc.ABCMeta('ABC', (object,), {'__slots__': ()})
+try:
+    from financepy.utils.date import Date
+except ImportError:  # financepy is an optional dependency (FX options pricing)
+    Date = None
 
-from financepy.utils.date import Date
+ABC = abc.ABCMeta('ABC', (object,), {'__slots__': ()})
 
 
 class AbstractVolSurface(ABC):
@@ -103,4 +106,9 @@ class AbstractVolSurface(ABC):
         return
 
     def _findate(self, date):
+        if Date is None:
+            raise ImportError(
+                "financepy is required for FX vol-surface date handling - "
+                "install it with `pip install financepy`")
+
         return Date(date.day, date.month, date.year)

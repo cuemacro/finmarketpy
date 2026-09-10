@@ -26,7 +26,10 @@ class MarketUtil(object):
     def parse_date(self, date):
         if isinstance(date, str):
 
-            date1 = datetime.datetime.utcnow()
+            # naive UTC "now" - drop-in for the deprecated
+            # datetime.datetime.utcnow()
+            date1 = datetime.datetime.now(datetime.timezone.utc).replace(
+                tzinfo=None)
 
             if date == "midnight":
                 date1 = datetime.datetime(date1.year, date1.month, date1.day,

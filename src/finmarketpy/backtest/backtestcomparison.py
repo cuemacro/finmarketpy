@@ -22,14 +22,18 @@ from finmarketpy.util.marketconstants import MarketConstants
 from findatapy.util import SwimPool
 from findatapy.util import LoggerManager
 from finmarketpy.backtest.backtestengine import TradingModel
-from chartpy import Chart, Style, ChartConstants
+
+try:
+    from chartpy import Chart, Style, ChartConstants
+except ImportError:  # chartpy is an optional plotting dependency
+    Chart = Style = ChartConstants = None
 
 
 class BacktestComparison(object):
-    DEFAULT_PLOT_ENGINE = ChartConstants().chartfactory_default_engine
-    SCALE_FACTOR = ChartConstants().chartfactory_scale_factor
-    CHART_SOURCE = ChartConstants().chartfactory_source
-    CHART_STYLE = Style()
+    DEFAULT_PLOT_ENGINE = ChartConstants().chartfactory_default_engine if ChartConstants is not None else None
+    SCALE_FACTOR = ChartConstants().chartfactory_scale_factor if ChartConstants is not None else None
+    CHART_SOURCE = ChartConstants().chartfactory_source if ChartConstants is not None else None
+    CHART_STYLE = Style() if Style is not None else None
 
     def __init__(self, models, ref_index=0,
                  labels=None):

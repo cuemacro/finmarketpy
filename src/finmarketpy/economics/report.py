@@ -16,7 +16,10 @@ __author__ = 'saeedamen'  # Saeed Amen
 #
 import pandas
 
-from chartpy import Chart, Style
+try:
+    from chartpy import Chart, Style
+except ImportError:  # chartpy is an optional plotting dependency
+    Chart = Style = None
 from findatapy.timeseries.calculations import Calculations
 from findatapy.util.dataconstants import DataConstants
 

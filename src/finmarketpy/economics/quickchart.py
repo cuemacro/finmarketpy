@@ -59,10 +59,13 @@ class QuickChart(object):
 
         from chartpy import Style
 
+        now_utc = datetime.datetime.now(datetime.timezone.utc).replace(
+            tzinfo=None)
+
         if start_date is None:
-            start_date = datetime.datetime.utcnow().date() - timedelta(days=60)
+            start_date = now_utc.date() - timedelta(days=60)
         if finish_date is None:
-            finish_date = datetime.datetime.utcnow()
+            finish_date = now_utc
 
         if isinstance(tickers, str):
             tickers = {tickers: tickers}
@@ -105,7 +108,7 @@ class QuickChart(object):
 
             df = self._market.fetch_market(md_request=md_request)
 
-        df = df.fillna(method='ffill')
+        df = df.ffill()
         df.columns = [x.split('.')[0] for x in df.columns]
 
         style = Style(title=title, chart_type=chart_type,

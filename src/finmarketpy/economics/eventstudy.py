@@ -420,13 +420,18 @@ class EventsFactory(EventStudy):
         event_names = self.get_all_economic_events()
         columns = ['event-name', 'release-date-time-full']
 
-        data_frame = pandas.DataFrame(data=numpy.zeros((0, len(columns))), columns=columns)
+        rows = []
 
         for event in event_names:
             event_times = self.get_economic_event_date_time(event)
 
             for time in event_times:
-                data_frame.append({'event-name': event, 'release-date-time-full': time}, ignore_index=True)
+                rows.append({'event-name': event, 'release-date-time-full': time})
+
+        # DataFrame.append was removed in pandas 2.0, and the old call also
+        # never assigned its result, so this method always returned an empty
+        # frame. Build the frame once from the collected rows instead.
+        data_frame = pandas.DataFrame(rows, columns=columns)
 
         return data_frame
 

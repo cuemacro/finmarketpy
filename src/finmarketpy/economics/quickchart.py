@@ -15,8 +15,6 @@ __author__ = 'saeedamen'  # Saeed Amen
 # limitations under the License.
 #
 
-from chartpy import Chart, Style, ChartConstants
-
 from findatapy.util.dataconstants import DataConstants
 from findatapy.market import Market, MarketDataRequest, MarketDataGenerator
 from findatapy.timeseries import Calculations, RetStats
@@ -36,6 +34,12 @@ class QuickChart(object):
 
     def __init__(self, engine='plotly', data_source='bloomberg',
                  market_data_generator=MarketDataGenerator()):
+        # chartpy (and its plotting backends) is only needed once a chart is
+        # actually drawn, so it is imported here rather than at module load.
+        # This keeps `import finmarketpy.economics` working when the optional
+        # plotting stack is missing or broken.
+        from chartpy import Chart
+
         self._chart = Chart(engine=engine)
         self._market = Market(market_data_generator=market_data_generator)
         self._data_source = data_source
@@ -53,10 +57,15 @@ class QuickChart(object):
                    alpha_vantage_api_key=dataconstants.alpha_vantage_api_key,
                    df=None):
 
+        from chartpy import Style
+
+        now_utc = datetime.datetime.now(datetime.timezone.utc).replace(
+            tzinfo=None)
+
         if start_date is None:
-            start_date = datetime.datetime.utcnow().date() - timedelta(days=60)
+            start_date = now_utc.date() - timedelta(days=60)
         if finish_date is None:
-            finish_date = datetime.datetime.utcnow()
+            finish_date = now_utc
 
         if isinstance(tickers, str):
             tickers = {tickers: tickers}
@@ -99,7 +108,7 @@ class QuickChart(object):
 
             df = self._market.fetch_market(md_request=md_request)
 
-        df = df.fillna(method='ffill')
+        df = df.ffill()
         df.columns = [x.split('.')[0] for x in df.columns]
 
         style = Style(title=title, chart_type=chart_type,
@@ -148,6 +157,7 @@ class QuickChart(object):
                                   display_brand_label=True,
                                   plotly_plot_mode='offline_png'):
 
+        from chartpy import Style
         style = Style(title=title, chart_type=chart_type,
                       html_file_output=chart_file, scale_factor=scale_factor,
                       height=height, width=width,

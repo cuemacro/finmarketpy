@@ -395,7 +395,7 @@ class TechIndicator(object):
             # Have -1 signals only
             self._techind = data_frame  # the technical indicator is just "prices"
 
-            narray = np.ones((len(data_frame.index), len(data_frame.columns)))
+            narray = -np.ones((len(data_frame.index), len(data_frame.columns)))
 
             self._signal = pd.DataFrame(index=data_frame.index, data=narray)
             self._signal.columns = [

@@ -364,6 +364,24 @@ def test_polarity():
     assert_frame_equal(signal_df, expected_signal_df, check_dtype=False)
 
 
+def test_long_only_short_only():
+    """long-only should always signal +1 and short-only should always
+    signal -1 (regression test: short-only previously produced +1 signals,
+    identical to long-only, due to a copy-paste bug)."""
+    cols = get_cols_name(1)
+    data_df = pd.DataFrame(index=dates, columns=cols, data=list(range(1, 9)))
+
+    tech_ind.create_tech_ind(data_df, 'long-only', TechParams())
+    expected_signal_df = pd.DataFrame(index=dates, columns=[' '.join([col, 'Long Only', 'Signal'])
+                                                            for col in cols], data=1.0)
+    assert_frame_equal(tech_ind.get_signal(), expected_signal_df)
+
+    tech_ind.create_tech_ind(data_df, 'short-only', TechParams())
+    expected_signal_df = pd.DataFrame(index=dates, columns=[' '.join([col, 'Short Only', 'Signal'])
+                                                            for col in cols], data=-1.0)
+    assert_frame_equal(tech_ind.get_signal(), expected_signal_df)
+
+
 def test_attr():
     """Testing of attributes such as long only
     """

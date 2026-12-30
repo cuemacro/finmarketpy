@@ -118,14 +118,14 @@ various Python libraries. The Cuemacro libraries will install most Python depend
             * C:\Anaconda3\Lib\site-packages
             * C:\Program Files\Anaconda\Lib\site-packages
     * chartpy - `pip install chartpy`
-        * Check constants file configuration [chartpy/chartpy/util/chartconstants.py](https://github.com/cuemacro/finmarketpy/blob/master/chartpy/util/chartconstants.py) for
+        * Check constants file configuration [chartpy/chartpy/chartconstants.py](https://github.com/cuemacro/chartpy/blob/master/chartpy/chartconstants.py) for
             * Adding your own API keys for Plotly, Twitter etc
             * Changing the default size of plots
             * Changing the default chart engine (eg. Plotly, Bokeh or Matplotlib)
         * Alternatively you can create chartcred.py class in the same folder to put your own API keys
         * This has the benefit of not being overwritten each time you upgrade the project
     * findatapy - `pip install findatapy`
-        * Check constants file configuration [findatapy/findatapy/util/dataconstants.py](https://github.com/cuemacro/finmarketpy/blob/master/findatatpy/util/dataconstants.py) for
+        * Check constants file configuration [findatapy/findatapy/util/dataconstants.py](https://github.com/cuemacro/findatapy/blob/master/findatapy/util/dataconstants.py) for
             * adding your own API keys for Quandl etc.
             * changing path of your local data source (change `folder_time_series_data` attribute)
             * changing path of the config folder if necessary (change `config_root_folder` attribute) so you can create your own custom
@@ -199,7 +199,7 @@ class DataCred(object):
 
     ```
     * finmarketpy - `pip install git+https://github.com/cuemacro/finmarketpy.git`
-        * Check constants file configuration [finmarketpy/finmarketpy/util/marketconstants.py](https://github.com/cuemacro/finmarketpy/blob/master/finmarketpy/util/marketconstants.py)
+        * Check constants file configuration [finmarketpy/src/finmarketpy/util/marketconstants.py](https://github.com/cuemacro/finmarketpy/blob/master/src/finmarketpy/util/marketconstants.py)
         * You can also create your own file marketcred.py (placed in the same folder)
 
 You can then setup your own separate project in PyCharm to create your own trading strategies on top of it. I'd recommend creating
